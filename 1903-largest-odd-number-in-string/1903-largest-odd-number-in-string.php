@@ -16,7 +16,7 @@ class Solution {
 
         // Stores index of the last odd digit.
         // -1 means no odd digit found yet.
-        $maxOddNumberLastDigit = -1;
+        $lastMaxOddDigitIndex = -1;
 
         // Traverse from right to left because
         // we need the RIGHTMOST odd digit.
@@ -25,7 +25,7 @@ class Solution {
             // and check if it is odd.
             if ($num[$i] % 2 != 0) {
                 // Save index of odd digit
-                $maxOddNumberLastDigit = $i;
+                $lastMaxOddDigitIndex = $i;
 
                 // No need to continue.
                 // This is the largest possible odd substring.
@@ -38,7 +38,7 @@ class Solution {
 
         // Copy characters from beginning
         // until the last odd digit.
-        for ($i = 0; $i <= $maxOddNumberLastDigit; $i++) {
+        for ($i = 0; $i <= $lastMaxOddDigitIndex; $i++) {
             // Skip leading zeros.
             // Example:
             // "000123" -> "123"
