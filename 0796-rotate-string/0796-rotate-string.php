@@ -17,6 +17,8 @@ class Solution {
         //bca
         //strpos(abcabc, bca); return true
         return strpos($concatenatedString,$goal) !== false;
+
+
         //OR
         // for($i=0;$i<2*$sLength;$i++){
         //     $tempString = "";
