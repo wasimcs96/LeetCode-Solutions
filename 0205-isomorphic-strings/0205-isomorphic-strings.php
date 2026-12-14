@@ -6,6 +6,29 @@ class Solution {
      * @return Boolean
      */
     function isIsomorphic($s, $t) {
+
+        $hasMap = $hasMapp = [];
+
+        if(strlen($s) != strlen($t)) return false;
+        $i = 0; 
+        while($i < strlen($s)){
+            if(isset($hasMap[$s[$i]]) && $hasMap[$s[$i]] != $t[$i]){
+                return false;
+            }else{
+                $hasMap[$s[$i]] = $t[$i];
+            }
+
+            if(isset($hasMapp[$t[$i]]) && $hasMapp[$t[$i]] != $s[$i]){
+                return false;
+            }else{
+                $hasMapp[$t[$i]] = $s[$i];
+            }
+            $i++;
+        }
+
+        return true;
+
+
         $sLength = strlen($s);
         $tLength = strlen($t);
 
@@ -32,9 +55,9 @@ class Solution {
 
         // for($i = 0; $i < $sLength; $i++){
         //     if(isset($strMap1[$s[$i]])){
-        //     if($strMap1[$s[$i]] != $t[$i]) {
-        //         return false;
-        //     }
+            //     if($strMap1[$s[$i]] != $t[$i]) {
+            //         return false;
+            //     }
         //     }else{
         //         $strMap1[$s[$i]] = $t[$i];
         //     }
