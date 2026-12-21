@@ -20,7 +20,7 @@ class Solution {
 
         //convert row to column and coulm to row 
         for ($i = 0; $i < $row; $i++) {
-            for ($j = 0; $j < $i; $j++) {
+            for ($j = $i+1; $j < $col; $j++) {
             list($matrix[$j][$i], $matrix[$i][$j]) = [$matrix[$i][$j], $matrix[$j][$i]];
             }
         }
@@ -29,8 +29,8 @@ class Solution {
         for($rowStart = 0; $rowStart < $row; $rowStart++){
             $i=0;$j=$col-1;
             while($i < $j){
-            list($matrix[$rowStart][$j], $matrix[$rowStart][$i]) = [$matrix[$rowStart][$i], $matrix[$rowStart][$j]];
-            $i++; $j--;
+                list($matrix[$rowStart][$j], $matrix[$rowStart][$i]) = [$matrix[$rowStart][$i], $matrix[$rowStart][$j]];
+                $i++; $j--;
             }
         }
             
